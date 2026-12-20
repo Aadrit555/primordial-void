@@ -7,7 +7,7 @@ const RPC_HOST = process.env.PV_RPC_HOST ?? "127.0.0.1";
 const RPC_PORT = Number(process.env.PV_RPC_PORT ?? 8766);
 const MC_HOST = process.env.PV_MC_HOST ?? "127.0.0.1";
 const MC_PORT = Number(process.env.PV_MC_PORT ?? 25565);
-const MC_VERSION = process.env.PV_MC_VERSION ?? "1.21.4";
+const MC_VERSION = process.env.PV_MC_VERSION ?? "26.3";
 const BOT_NAME = process.env.PV_BOT_NAME ?? "pv_agent";
 
 assertLoopbackHost(RPC_HOST);

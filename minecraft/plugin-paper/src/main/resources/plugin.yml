@@ -1,8 +1,8 @@
 name: PrimordialVoid
-version: 0.2.0
+version: 0.3.0
 main: dev.primordialvoid.paper.PrimordialVoidPlugin
-api-version: '1.21'
-description: Authoritative evidence emitter and display-entity overlay renderer for Primordial Void.
+api-version: '26.3'
+description: Authoritative evidence emitter, live localhost RPC server, and display-entity overlay renderer for Primordial Void.
 commands:
   pv:
     description: Primordial Void overlay and replay commands

@@ -7,6 +7,7 @@ Snapshot/restore returns `None` in v1 so replay explicitly reports fresh resets.
 from __future__ import annotations
 
 import json
+import urllib.request
 from typing import Any, Protocol
 
 from primordial_void.adapters.systems.minecraft.line_math import ROLE_PALETTE
@@ -22,6 +23,32 @@ from primordial_void.visualization.overlay import Primitive
 class RpcTransport(Protocol):
     def call(self, request: dict[str, Any]) -> dict[str, Any]: ...
     def close(self) -> None: ...
+
+
+class HttpRpcTransport:
+    """Zero-dependency HTTP JSON-RPC 2.0 transport matching Paper `RpcHttpServer`."""
+
+    def __init__(self, url: str, *, allow_remote: bool = False, timeout: float = 15.0) -> None:
+        assert_loopback_url(url, allow_remote=allow_remote)
+        self.url = url
+        self.timeout = timeout
+
+    def call(self, request: dict[str, Any]) -> dict[str, Any]:
+        body = json.dumps(request).encode("utf-8")
+        req = urllib.request.Request(
+            self.url,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            response = json.loads(resp.read().decode("utf-8"))
+        if "error" in response and response["error"] is not None:
+            raise RuntimeError(f"Minecraft RPC error: {response['error']}")
+        return dict(response.get("result", {}))
+
+    def close(self) -> None:
+        return None
 
 
 class WebSocketRpcTransport:
@@ -66,9 +93,12 @@ class MinecraftSystemAdapter:
         self.server_rpc_url = server_rpc_url
         self.world_template = world_template
         self.live_overlay = live_overlay
-        self._server = server_transport or WebSocketRpcTransport(
-            server_rpc_url, allow_remote=allow_remote
-        )
+        if server_transport is not None:
+            self._server: RpcTransport = server_transport
+        elif server_rpc_url.startswith(("http://", "https://")):
+            self._server = HttpRpcTransport(server_rpc_url, allow_remote=allow_remote)
+        else:
+            self._server = WebSocketRpcTransport(server_rpc_url, allow_remote=allow_remote)
         self._bot = bot_transport
         self._req_id = 0
         self._step = 0

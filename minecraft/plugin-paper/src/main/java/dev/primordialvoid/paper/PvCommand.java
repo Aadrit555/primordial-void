@@ -1,9 +1,13 @@
 package dev.primordialvoid.paper;
 
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3f;
 
 /** Implements `/pv show|clear|layers|play|replay`. */
 public final class PvCommand implements CommandExecutor {
@@ -48,8 +52,47 @@ public final class PvCommand implements CommandExecutor {
                 sender.sendMessage("[PrimordialVoid] Layer " + args[1] + " = " + enabled);
             }
             case "show" -> {
-                String findingId = args.length >= 2 ? args[1] : "latest";
-                sender.sendMessage("[PrimordialVoid] Overlay requested for finding: " + findingId);
+                String session = args.length >= 2 ? args[1] : "demo";
+                if (sender instanceof Player player) {
+                    // Render an immediate smoke-test overlay at player's feet when invoked interactively
+                    World world = player.getWorld();
+                    Location loc = player.getLocation();
+                    float bx = (float) Math.floor(loc.getX());
+                    float by = (float) Math.floor(loc.getY());
+                    float bz = (float) Math.floor(loc.getZ());
+                    displayRenderer.clearSession(session);
+                    if (displayRenderer.isRoleVisible("agent_path")) {
+                        displayRenderer.spawnLine(
+                            world, session, "agent_path",
+                            new Vector3f(bx, by + 0.5f, bz),
+                            new Vector3f(bx + 6f, by + 0.5f, bz)
+                        );
+                    }
+                    if (displayRenderer.isRoleVisible("violation_segment")) {
+                        displayRenderer.spawnLine(
+                            world, session, "violation_segment",
+                            new Vector3f(bx + 6f, by + 0.5f, bz),
+                            new Vector3f(bx + 6f, by + 0.5f, bz + 3f)
+                        );
+                    }
+                    if (displayRenderer.isRoleVisible("violation_box")) {
+                        displayRenderer.spawnBox(
+                            world, session, "violation_box",
+                            new Vector3f(bx + 5.5f, by, bz + 2.5f),
+                            new Vector3f(bx + 6.5f, by + 1.5f, bz + 3.5f)
+                        );
+                    }
+                    if (displayRenderer.isRoleVisible("forbidden_zone")) {
+                        displayRenderer.spawnBox(
+                            world, session, "forbidden_zone",
+                            new Vector3f(bx + 3f, by, bz - 1f),
+                            new Vector3f(bx + 5f, by + 2f, bz + 1f)
+                        );
+                    }
+                    sender.sendMessage("[PrimordialVoid] Spawned overlay '" + session + "'. Run /pv clear " + session + " to remove.");
+                } else {
+                    sender.sendMessage("[PrimordialVoid] Overlay requested for finding: " + session);
+                }
             }
             case "play" -> {
                 String findingId = args.length >= 2 ? args[1] : "latest";

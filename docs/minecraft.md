@@ -6,12 +6,12 @@ Date checked: 2026-12-20
 
 | Component | Pinned Version | Check Performed |
 |---|---|---|
-| Minecraft Java Edition | `1.21.4` | Display entities introduced in `1.19.4+`; supported by both Paper and mineflayer below |
-| Paper API | `io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT` | Verified via PaperMC docs (`repo.papermc.io`); requires Java 21+ |
-| Java (local) | `25.0.2+10-LTS-69` | Verified via `java -version`; plugin compiles targeting `--release 21` |
-| Mineflayer | `4.39.1` | Verified via npm registry search (`1.8`–`26.1` supported; Node `>=18`, `>=22` recommended) |
+| Minecraft Java Edition | `26.3` | Supported by both Paper `26.3` and latest `mineflayer` (`4.39.1+`) |
+| Paper API | `io.papermc.paper:paper-api:26.3.build.277-stable` | Compiled and JUnit-verified locally with Gradle `9.7.1` (`BUILD SUCCESSFUL`) |
+| Java (local) | `25.0.2+10-LTS-69` | Verified via `java -version`; Paper `26.3` requires Java 25 (`--release 25`) |
+| Mineflayer | `4.39.1` | Latest npm release; supports `1.8`–`26.3` (run `npm update` if needed for `26.3` patches) |
 | Node.js / npm (local) | `v24.11.1` / `11.6.2` | Verified via `node -v` and `npm -v` |
-| Build tools (local) | `gradle`: not installed, `mvn`: not installed | Gradle build scripts shipped; live `.jar` compilation requires Gradle or wrapper download |
+| Build tools (local) | Cached Gradle `9.7.1` under `%USERPROFILE%\.gradle\wrapper\dists` | Built `primordial-void-paper-0.3.0.jar` successfully |
 
 ## 2. Verified Paper Display Entity API
 

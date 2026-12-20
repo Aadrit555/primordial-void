@@ -1,0 +1,14 @@
+name: PrimordialVoid
+version: 0.3.0
+main: dev.primordialvoid.paper.PrimordialVoidPlugin
+api-version: '26.3'
+description: Authoritative evidence emitter, live localhost RPC server, and display-entity overlay renderer for Primordial Void.
+commands:
+  pv:
+    description: Primordial Void overlay and replay commands
+    usage: /pv <show|clear|layers|play|replay> [args]
+    permission: primordialvoid.admin
+permissions:
+  primordialvoid.admin:
+    description: Allows controlling Primordial Void overlays and replay sessions
+    default: op
