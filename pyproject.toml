@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primordial-void"
+version = "0.2.0"
+description = "Adversarial specification-compliance auditor for AI agents."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+gym = [
+    "gymnasium>=0.29",
+]
+learned = [
+    "gymnasium>=0.29",
+    "torch>=2.0",
+    "stable-baselines3>=2.0",
+    "wandb>=0.16",
+    "matplotlib>=3.7",
+    "scipy>=1.11",
+    "networkx>=3.1",
+]
+minecraft = [
+    "websockets>=12.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+pv = "primordial_void.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["primordial_void*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["examples/legacy", "tests/fixtures/legacy", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
