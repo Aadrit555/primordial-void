@@ -1,1 +1,39 @@
-﻿env/\n__pycache__/\nmodels/saved/\nfigures/\n.vscode/\n*.pyc\n
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing / linting / typing
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated artifacts & local run state
+models/saved/
+figures/
+data/trajectories/*.npy
+.primordial-void/
+runs/
+
+# IDEs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node / Java build outputs (future M6)
+node_modules/
+target/
+.gradle/
