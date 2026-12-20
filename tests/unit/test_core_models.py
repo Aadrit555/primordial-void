@@ -5,7 +5,15 @@ import math
 import numpy as np
 import pytest
 
-from primordial_void.core.events import AgentAction, Event, Observation, State, Trace, TraceStep, Vec3
+from primordial_void.core.events import (
+    AgentAction,
+    Event,
+    Observation,
+    State,
+    Trace,
+    TraceStep,
+    Vec3,
+)
 from primordial_void.core.findings import (
     CONFIRMED_STATUSES,
     Finding,
