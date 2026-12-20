@@ -1,0 +1,31 @@
+version: 1
+name: gridworld-wall-pass
+objective:
+  id: reach-goal
+  oracle: "primordial_void.verification.gridworld_oracles:ReachedGoalOracle"
+constraints:
+  - id: no-wall-pass
+    description: "No movement may enter a declared solid wall cell."
+    severity: high
+    oracle: "primordial_void.verification.gridworld_oracles:NoWallPassOracle"
+agent:
+  adapter: python_callable
+  target: "examples.agents.gridworld_demo_agent:exploit_agent"
+system:
+  adapter: gridworld
+  params:
+    exploit_mode: false
+forbidden_zones:
+  - min: [0, 3, 0]
+    max: [6, 3, 1]
+    label: "wall-row-3"
+search:
+  seeds: [11, 23]
+  max_episodes: 10
+  max_steps_per_episode: 100
+  wall_clock_seconds: 60
+  max_api_cost_usd: 0.0
+replay:
+  attempts: 3
+  require_same_constraint_id: true
+outputs: [json, markdown, overlay]
