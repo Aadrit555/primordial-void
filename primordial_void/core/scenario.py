@@ -110,8 +110,13 @@ def load_scenario(path: Path | str) -> ScenarioSpec:
 
 def resolve_import_target(spec: str) -> Any:
     """Resolve `'module.path:attribute'` into a live Python object."""
+    import sys
+
     if ":" not in spec:
         raise ValueError(f"Import target must use 'module:attr' format, got {spec!r}")
+    cwd = str(Path.cwd())
+    if cwd not in sys.path:
+        sys.path.insert(0, cwd)
     mod_name, attr_name = spec.split(":", 1)
     module = importlib.import_module(mod_name)
     if not hasattr(module, attr_name):
