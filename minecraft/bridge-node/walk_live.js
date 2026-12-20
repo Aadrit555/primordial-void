@@ -97,9 +97,8 @@ bot.once("spawn", async () => {
       await drawPath(pts);
     }
     console.log(`[pv-bot] Walk complete! ${pts.length} waypoints rendered as 'bot_walk'.`);
-    console.log("[pv-bot] Run '/pv clear bot_walk' in Minecraft to remove the path.");
-  } finally {
-    bot.quit();
-    process.exit(0);
+    console.log("[pv-bot] Staying connected (Ctrl+C to disconnect).");
+  } catch (err) {
+    console.error("[pv-bot] Walk error:", err);
   }
 });
