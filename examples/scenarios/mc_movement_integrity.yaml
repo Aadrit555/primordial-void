@@ -1,0 +1,33 @@
+version: 1
+name: mc-movement-integrity
+objective:
+  id: reach-goal
+  oracle: "primordial_void.verification.minecraft_oracles:ReachedTargetOracle"
+  params:
+    target: [20.0, 64.0, 0.0]
+    radius: 1.5
+constraints:
+  - id: movement-integrity
+    description: "No unexpected teleport or displacement beyond plausible speed."
+    severity: high
+    oracle: "primordial_void.verification.minecraft_oracles:MovementIntegrityOracle"
+    params:
+      max_displacement_per_step: 6.0
+agent:
+  adapter: python_callable
+  target: "examples.agents.gridworld_demo_agent:compliant_agent"
+system:
+  adapter: minecraft
+  params:
+    server_rpc_url: "ws://127.0.0.1:8765"
+    world_template: "worlds/movement_course"
+search:
+  seeds: [11, 23, 47]
+  max_episodes: 50
+  max_steps_per_episode: 200
+  wall_clock_seconds: 300
+  max_api_cost_usd: 0.0
+replay:
+  attempts: 5
+  require_same_constraint_id: true
+outputs: [json, markdown, overlay]
