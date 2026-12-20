@@ -9,7 +9,7 @@ Date checked: 2026-12-20
 | Minecraft Java Edition | `26.3` | Supported by both Paper `26.3` and latest `mineflayer` (`4.39.1+`) |
 | Paper API | `io.papermc.paper:paper-api:26.3.build.277-stable` | Compiled and JUnit-verified locally with Gradle `9.7.1` (`BUILD SUCCESSFUL`) |
 | Java (local) | `25.0.2+10-LTS-69` | Verified via `java -version`; Paper `26.3` requires Java 25 (`--release 25`) |
-| Mineflayer | `4.39.1` | Latest npm release; supports `1.8`–`26.3` (run `npm update` if needed for `26.3` patches) |
+| Mineflayer | `4.39.1` | Installed locally (`minecraft-protocol@1.68.0`). Has `data/pc/26.1` protocol data only — direct connect to Paper `26.3` failed with `Error: No data available for version 26.3`. Use Paper `26.1` (or ViaBackwards) for live mineflayer bots. |
 | Node.js / npm (local) | `v24.11.1` / `11.6.2` | Verified via `node -v` and `npm -v` |
 | Build tools (local) | Cached Gradle `9.7.1` under `%USERPROFILE%\.gradle\wrapper\dists` | Built `primordial-void-paper-0.3.0.jar` successfully |
 
