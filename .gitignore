@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -37,3 +37,4 @@ Thumbs.db
 node_modules/
 target/
 .gradle/
+minecraft/plugin-paper/bin/
