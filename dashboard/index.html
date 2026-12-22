@@ -532,7 +532,7 @@
     </section>
 
     <footer>
-      <span>CLICK BACKGROUND FOR BURST • CELL 25PX • ACCRETION ORANGE → YELLOW</span>
+      <span>CLICK BACKGROUND FOR BURST • CELL 10PX • ACCRETION ORANGE → YELLOW</span>
       <span>MIT LICENSE • BASELINE ddc9787 • RUFF CLEAN</span>
     </footer>
   </div>
@@ -554,10 +554,10 @@
       [254, 249, 195], // #fef9c3 hot core
     ],
     chars: " .:-=+*#%@",
-    cellSize: 25,
+    cellSize: 10,
     flow: 0.72,
-    flicker: 0.28,
-    glow: 1.35,
+    flicker: 0.24,
+    glow: 1.4,
   };
 
   let W = 0, H = 0, cols = 0, rows = 0, dpr = 1;
@@ -574,7 +574,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CFG.cellSize);
     rows = Math.ceil(H / CFG.cellSize);
-    ctx.font = `500 ${Math.floor(CFG.cellSize * 0.86)}px "JetBrains Mono", ui-monospace, monospace`;
+    ctx.font = `500 ${Math.floor(CFG.cellSize * 0.88)}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
   }
@@ -667,7 +667,7 @@
         }
 
         e *= 1 - CFG.flicker * 0.35 * hash(c, r, Math.floor(t * 7));
-        if (e < 0.07) continue;
+        if (e < 0.045) continue;
 
         const norm = Math.min(1, e);
         const ch = CFG.chars[Math.min(maxIdx, Math.floor(norm * maxIdx))];
