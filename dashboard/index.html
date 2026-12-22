@@ -503,6 +503,23 @@
       </div>
     </section>
 
+    <section class="surface" id="showcase" style="margin-top:24px">
+      <div class="sec-head">
+        <span class="sec-title">In-World 3D Overlay (Paper 26.3)</span>
+        <span class="sec-title" style="color:var(--dim)">/pv show demo • BlockDisplay</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:24px;align-items:center">
+        <img src="/assets/mc-overlay.png" alt="Live Paper 26.3 overlay showing cyan agent path, orange forbidden zone, red violation segment and 12-edge hitbox" style="width:100%;height:auto;display:block;border:1px solid rgba(245,242,237,0.14);background:#050302" />
+        <ul class="clean-list">
+          <li><strong>Cyan beam:</strong> <code>agent_path</code> display entity entering zone.</li>
+          <li><strong>Orange glass:</strong> translucent <code>forbidden_zone</code> AABB.</li>
+          <li><strong>Red beam:</strong> thicker <code>violation_segment</code> on rule break.</li>
+          <li><strong>Red wireframe:</strong> 12-edge <code>violation_box</code> hitbox.</li>
+          <li>Non-persistent, tagged <code>pv:&lt;session&gt;</code>, swept on clear/restart.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="limits-band">
       <div class="surface" id="limits">
         <div class="sec-head">
